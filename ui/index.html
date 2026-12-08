@@ -1,0 +1,64 @@
+Design a sleek, single-page web application UI for "Movie Buddy" — a vibe-based movie and series finder for viewers in
+India.
+
+VISUAL STYLE & LAYOUT:
+- Single-page, responsive desktop and mobile layout (max-width 1120px centered container) with a refined cinematic
+theater aesthetic: deep obsidian/charcoal background (#0B0E14), elevated glassmorphic dark cards (#141923 with subtle
+1px #242C3D borders), warm cinema-gold primary accents (#F5A623), soft teal/emerald highlights for "Free" streaming
+badges, and crisp high-contrast white/slate typography.
+- No login, no sign-up, no user profile, and no watchlist/account buttons anywhere in the header or UI (the app is
+strictly account-free).
+
+TOP HERO & WELCOME SECTION:
+- Compact cinematic header with a minimalist film-reel/sparkle icon and title: "Movie Buddy".
+- Subtitle / Welcome message: "Describe your mood, language, time budget, or who you're watching with. Get up to 5
+spoiler-free picks from a curated 3,000-title India catalog with legal streaming options."
+
+SEARCH / CHAT INPUT BOX:
+- Prominent, glowing search bar / chat box with placeholder: "e.g., Something light about friendship, Kannada or Hindi,
+under 2 hours, free to watch"
+- Gold primary action button: "Find Picks" (plus subtle disabled/loading spinner state while searching).
+- Directly beneath the search bar, display 4 clickable example prompt chips:
+1. "Something light about friendship, Kannada or Hindi, under 2 hours, free to watch"
+2. "Family thriller movie on Amazon Prime Video or JioHotstar"
+3. "More like Drishyam 2"
+4. "Tense Korean series to watch alone, no gore"
+
+EXAMPLE CONVERSATIONAL ANSWER + RESULT CARDS AREA:
+Show a realistic filled example state right below the search bar:
+- User query pill: "Something light about friendship, Kannada or Hindi, under 2 hours, free to watch"
+- Assistant summary banner: "Here are a few light, friendship-centric picks in Hindi or Kannada that you can enjoy for
+free on Indian platforms."
+- Responsive 1-to-2 column grid of up to 5 Movie/Series Result Cards. Each card must display these exact data fields
+cleanly without clutter or horizontal overflow:
+1. Optional 2:3 poster thumbnail on the left (with a clean dark cinema-reel fallback placeholder if no poster loads).
+2. Header row: Title + Format badge ("Movie" or "Series").
+3. Metadata pills row: Release Year, Language, Runtime / Seasons ("104 min" for movies, or "1 season, 495 eps, ~23m/ep"
+for series), Audience Rating ("★ 7.4 / 10"), and India Certificate badge ("U", "UA", "U/A 16+", or a neutral muted
+"Cert: Unknown" badge when unrated).
+4. One-line Hook (italicized official pitch).
+5. "Why it matches" highlight block (1–2 concise spoiler-free sentences).
+6. "Where to watch in India" section: clean wrapping platform pills combining `platform_group` + color-coded
+`access_type` badge ("Free" / "Free with ads" in teal, "Subscription" in indigo, "Rent" / "Buy" in muted slate), plus a
+small freshness note: "Availability checked: 2026-11-21".
+7. Footer action link on the card: "View on TMDB ↗".
+
+Include 2 sample cards in the preview state:
+- Card 1 (Movie): "The Lunchbox" | Movie | 2013 | Hindi | 104 min | ★ 7.4 | U | Hook: "Can you fall in love with someone
+you have never met?" | Why it matches: "A charming, light-hearted story about an unlikely friendship that blossoms
+through a lunchbox, ideal for a cozy viewing." | Watch: JioHotstar (Free with ads) · Checked 2026-11-21 | Link: View on
+TMDB ↗
+- Card 2 (Series): "Kullfi Kumarr Bajewala" | Series | 2018 | Hindi | 1 season, 495 eps, ~23m/ep | ★ 9.3 | Cert: Unknown
+| Hook: "Sweet, cute and completely charming, Kulfi is a singing prodigy, who is blessed with a nightingale’s voice." |
+Why it matches: "A sweet, feel-good series about a singing prodigy's journey, showcasing supportive friendships and
+uplifting moments." | Watch: JioHotstar (Free with ads), Vi Movies and TV (Subscription) · Checked 2026-11-21 | Link:
+View on TMDB ↗
+
+EMPTY-STATE / RELAXATION CALLOUT (SUBTLE SECONDARY COMPONENT):
+- Include a compact example or design pattern for a zero-match / guardrail notice banner (muted amber/slate card)
+showing: "Nothing in the 3,000-title dataset matches all filters" with suggested filter-relaxation chips (e.g., "Allow
+subscription options", "Search all Indian platforms").
+
+PERSISTENT FOOTER:
+- Clean full-width footer pinned at the bottom with muted slate text:
+"This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch."

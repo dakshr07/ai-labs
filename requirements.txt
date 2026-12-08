@@ -1,0 +1,12 @@
+# Free-only lightweight dependencies for Movie Buddy
+# Explicitly excludes torch and sentence-transformers to fit Render's 512 MB RAM free tier.
+openpyxl>=3.1.2,<4.0.0
+fastembed>=0.4.0
+mmh3==5.0.1  # Avoids Windows Application Control DLL block on newer mmh3 wheels
+chromadb>=0.5.0
+groq>=0.11.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-dotenv>=1.0.1
+pydantic>=2.9.0
+pytest>=8.3.0
