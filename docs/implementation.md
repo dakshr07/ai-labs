@@ -139,17 +139,22 @@ This implementation roadmap translates [problemStatement.md](file:///c:/Users/da
 
 ## Phase 7 — UI
 
-- **Goal:** Build a fast, clean, mobile-friendly web interface exposing Movie Buddy's chat workflow, structured cards, and required legal attributions.
+- **Goal:** Serve a single-page cinematic web interface (`ui/index.html`) backed by a lightweight `FastAPI` + `uvicorn` server (`src/app/main.py`) wired end-to-end to `MovieBuddyPipeline` (Phase 6) and ready for Render's `512 MB` RAM free tier.
 - **Tasks:**
-  1. Build a lightweight web UI (e.g., FastAPI serving a clean static HTML/CSS/JS frontend, avoiding heavy UI frameworks to preserve Render RAM).
-  2. Add the **Welcome message** introducing Movie Buddy's vibe-based Indian finder and 3,000-title scope.
-  3. Add **4 clickable example prompts** (e.g., light Kannada/Hindi friendship under 2 hours free, `"more like"` query, family weekend movie on Netflix/JioHotstar, tense Korean series).
-  4. Implement the **chat box** and loading state with structured **result cards** displaying all required fields, clickable `tmdb_url` citations, and `Where to watch` badges (`platform_group`, `access_type`, and `as_of` date).
-  5. Add the mandatory persistent footer:
-     > `This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.`
+  1. Build `src/app/main.py` with `FastAPI`:
+     - Load `MovieBuddyPipeline` as a single in-memory instance (`~250 MB` RAM).
+     - `GET /`: serve `ui/index.html`.
+     - `GET /health`: report service health and `ChromaDB` count (`3,000`).
+     - `POST /api/chat`: accept `{query, history}`, run `pipeline.run(...)`, and return `status`, `summary`, `latency_seconds`, `used_fallback`, `cards` (with `poster_url` from `catalog.json`), and `relaxations`.
+  2. Implement `ui/index.html` matching the cinematic obsidian/gold/teal design spec:
+     - Welcome banner (no login/accounts/watchlist), search box with loading/debounce state, and **4 clickable example prompt chips**.
+     - Example Q&A preview state on initial load, replaced seamlessly by live `POST /api/chat` answers and up to **5 result cards** (poster with SVG fallback, format, year, language, runtime/seasons, rating, `certification_in` with `Unknown` badge, `hook`, `why_it_matches`, `where_to_watch` + `as_of`, and `tmdb_url`).
+     - Empty-match relaxation / guardrail notice banner and XSS-safe HTML escaping.
+     - Mandatory persistent footer:
+       > `This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.`
 - **Exit Criteria:**
-  - Welcome message, 4 clickable example prompts, chat box, structured result cards (up to 5 picks), and exact required footer render cleanly on desktop and mobile.
-  - End-to-end UI interaction triggers retrieval + generation and displays formatted cards with valid TMDB links.
+  - `GET /`, `GET /health`, and `POST /api/chat` work end-to-end via `FastAPI` `TestClient` and live `uvicorn`.
+  - Clicking any example prompt or submitting a question renders grounded cards (or relaxation/guardrail notices) with valid TMDB links and the mandatory footer.
 
 ---
 
